@@ -25,37 +25,66 @@ let ready = false;
 let audioContext;
 let musicGain;
 let caneImpact;
+let mediaMusic;
+let mediaImpact;
+
+const musicFile = "Music/The-Clock-Lift.wav";
+const impactFile = "Effects/Cane-Impact.wav";
+const audioAsset = file => `Audio/${file}?v=lab-audio-1`;
 
 async function loadAudio(file) {
-  const response = await fetch(`Audio/${file}?v=lab-audio-1`);
+  const response = await fetch(audioAsset(file));
   if (!response.ok) throw new Error(`Could not load ${file}: ${response.status}`);
   return audioContext.decodeAudioData(await response.arrayBuffer());
 }
 
 function enableAudio(event) {
   if (!event.isTrusted || !ready) return;
+  const Context = window.AudioContext || window.webkitAudioContext;
+  if (!Context) {
+    enableMediaAudio();
+    return;
+  }
   if (!audioContext) {
-    audioContext = new AudioContext();
+    audioContext = new Context();
     musicGain = audioContext.createGain();
     musicGain.connect(audioContext.destination);
     updateMusicVolume();
-    loadAudio("Music/The-Clock-Lift.wav").then(buffer => {
+    loadAudio(musicFile).then(buffer => {
       const track = audioContext.createBufferSource();
       track.buffer = buffer;
       track.loop = true;
       track.connect(musicGain);
       track.start();
     }).catch(error => console.warn("Music unavailable.", error));
-    loadAudio("Effects/Cane-Impact.wav").then(buffer => { caneImpact = buffer; })
+    loadAudio(impactFile).then(buffer => { caneImpact = buffer; })
       .catch(error => console.warn("Cane impact audio unavailable.", error));
   }
   if (audioContext.state !== "running") void audioContext.resume().catch(() => {});
 }
 
+function enableMediaAudio() {
+  if (!mediaMusic) {
+    mediaMusic = new Audio(audioAsset(musicFile));
+    mediaMusic.loop = true;
+    mediaMusic.volume = 0.82;
+    updateMusicVolume();
+    mediaImpact = new Audio(audioAsset(impactFile));
+    mediaImpact.muted = true;
+    // Unlock the effect with the same user gesture as the soundtrack.
+    void mediaImpact.play().then(() => {
+      mediaImpact.pause();
+      mediaImpact.currentTime = 0;
+      mediaImpact.muted = false;
+    }).catch(() => { mediaImpact.muted = false; });
+  }
+  if (mediaMusic.paused) void mediaMusic.play().catch(() => {});
+}
+
 function updateMusicVolume() {
-  if (!musicGain) return;
   const enabled = musicButton.getAttribute("aria-pressed") === "true";
-  musicGain.gain.setTargetAtTime(enabled ? 0.82 : 0, audioContext.currentTime, 0.04);
+  if (musicGain) musicGain.gain.setTargetAtTime(enabled ? 0.82 : 0, audioContext.currentTime, 0.04);
+  if (mediaMusic) mediaMusic.muted = !enabled;
 }
 
 document.addEventListener("pointerup", enableAudio, true);
@@ -67,6 +96,11 @@ musicButton.addEventListener("click", () => {
 });
 
 canvas.addEventListener("tempus-cane-impact", () => {
+  if (mediaImpact) {
+    mediaImpact.currentTime = 0;
+    void mediaImpact.play().catch(() => {});
+    return;
+  }
   if (!caneImpact || audioContext.state !== "running") return;
   const impact = audioContext.createBufferSource();
   impact.buffer = caneImpact;
