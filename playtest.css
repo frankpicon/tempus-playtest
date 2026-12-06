@@ -96,8 +96,10 @@ button {
 
 button[data-held] { background: #e6b879; color: #221815; }
 button:focus-visible { outline: 2px solid #85ebe8; outline-offset: 2px; }
-button[data-key="KeyE"] { color: #85ebe8; }
-button[data-key="KeyE"][data-held] { color: #221815; }
+#freeze { color: #85ebe8; min-width: 86px; }
+#freeze[data-frozen] { border-color: #85ebe8; background: #253a42; }
+#freeze[data-held] { color: #221815; background: #e6b879; }
+button[data-key="KeyF"] { min-height: 56px; }
 button[data-key="Space"] {
   min-width: 76px;
   min-height: 56px;
@@ -106,6 +108,10 @@ button[data-key="Space"] {
 
 .touch-tip, #keyboard-controls { text-align: center; font-size: .82rem; }
 #keyboard-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+
+@media (max-width: 390px) {
+  .touch-actions { flex-direction: column; align-items: flex-end; gap: 8px; }
+}
 
 @media (orientation: landscape) and (max-height: 530px) {
   body { place-items: start center; }

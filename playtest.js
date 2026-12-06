@@ -5,11 +5,14 @@ const loadStatus = document.querySelector("#load-status");
 const touchControls = document.querySelector("#touch-controls");
 const touchToolbar = document.querySelector("#touch-toolbar");
 const keyboardControls = document.querySelector("#keyboard-controls");
+const freezeButton = document.querySelector("#freeze");
+const keyboardFreeze = document.querySelector("#keyboard-freeze");
 const coarsePointer = matchMedia("(any-pointer: coarse)");
 const controls = {
   KeyA: { key: "a", keyCode: 65, held: true },
   KeyD: { key: "d", keyCode: 68, held: true },
   KeyE: { key: "e", keyCode: 69 },
+  KeyF: { key: "f", keyCode: 70 },
   Space: { key: " ", keyCode: 32 },
   Enter: { key: "Enter", keyCode: 13 },
   KeyR: { key: "r", keyCode: 82 },
@@ -19,6 +22,12 @@ const pointers = new Map();
 const pressedKeys = new Set();
 const tapTimers = new Map();
 let ready = false;
+
+canvas.addEventListener("tempus-freeze", event => {
+  freezeButton.textContent = event.detail ? "Unfreeze" : "Freeze";
+  freezeButton.toggleAttribute("data-frozen", event.detail);
+  keyboardFreeze.textContent = event.detail ? "E to unfreeze" : "E to freeze";
+});
 
 function sendKey(type, code) {
   const { key, keyCode } = controls[code];
@@ -111,7 +120,7 @@ function showError(error) {
   loadStatus.textContent = "The game couldn’t load. Refresh the page or try another desktop or mobile browser.";
 }
 
-const buildAsset = file => `Build/${file}?v=lab-up-1`;
+const buildAsset = file => `Build/${file}?v=lab-combat-1`;
 const config = {
   dataUrl: buildAsset("Web.data"),
   frameworkUrl: buildAsset("Web.framework.js"),
