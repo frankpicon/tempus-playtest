@@ -25,7 +25,7 @@ let ready = false;
 canvas.addEventListener("tempus-freeze", event => {
   freezeButton.textContent = event.detail ? "Unfreeze" : "Freeze";
   freezeButton.toggleAttribute("data-frozen", event.detail);
-  keyboardFreeze.textContent = event.detail ? "E to unfreeze" : "E to freeze";
+  keyboardFreeze.textContent = event.detail ? "E to unfreeze" : "E to freeze for 2s";
 });
 
 function sendKey(type, code) {
@@ -118,7 +118,7 @@ function showError(error) {
   loadStatus.textContent = "The game couldn’t load. Refresh the page or try another desktop or mobile browser.";
 }
 
-const buildAsset = file => `Build/${file}?v=lab-slash-1`;
+const buildAsset = file => `Build/${file}?v=lab-timed-freeze-1`;
 const config = {
   dataUrl: buildAsset("Web.data"),
   frameworkUrl: buildAsset("Web.framework.js"),

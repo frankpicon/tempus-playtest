@@ -82,7 +82,7 @@ progress { width: min(66vw, 250px); accent-color: #e6b879; }
 .touch-toolbar {
   grid-area: menu;
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   gap: 8px;
 }
 .touch-actions { grid-area: actions; justify-self: end; gap: clamp(28px, 7vw, 58px); }
@@ -140,6 +140,9 @@ button[data-key="Space"], button[data-key="KeyF"] {
     grid-template-areas: "directions menu actions";
     grid-template-columns: auto 1fr auto;
   }
-  .touch-toolbar { justify-content: center; }
   .touch-actions { gap: clamp(22px, 4vw, 50px); }
+}
+
+@media (orientation: landscape) and (min-width: 750px) and (max-height: 530px) {
+  .touch-row { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
 }
