@@ -6,13 +6,12 @@
   <meta name="description" content="Play the TEMPUS Clock Lift Prototype in your browser.">
   <meta name="robots" content="noindex, nofollow">
   <title>TEMPUS · Clock Lift Prototype</title>
-  <link rel="stylesheet" href="playtest.css">
-  <script src="playtest.js?v=lab-door-2" defer></script>
+  <link rel="stylesheet" href="playtest.css?v=lab-up-1">
+  <script src="playtest.js?v=lab-up-1" defer></script>
 </head>
 <body>
   <main class="playtest" aria-label="TEMPUS Clock Lift Prototype">
-    <div id="touch-toolbar" class="touch-toolbar" role="group" aria-label="Door and menu controls" hidden>
-      <button type="button" data-key="Enter">Door ↑</button>
+    <div id="touch-toolbar" class="touch-toolbar" role="group" aria-label="Menu controls" hidden>
       <button type="button" data-key="KeyR">Restart</button>
       <button type="button" data-key="Tab">Art</button>
     </div>
@@ -26,7 +25,8 @@
     </div>
     <section id="touch-controls" aria-label="Touch controls" hidden>
       <div class="touch-row">
-        <div class="button-group" role="group" aria-label="Movement">
+        <div class="touch-directions" role="group" aria-label="Directional controls">
+          <button class="touch-up" type="button" data-key="Enter" aria-label="Up arrow">▲</button>
           <button type="button" data-key="KeyA" aria-label="Move left">◀</button>
           <button type="button" data-key="KeyD" aria-label="Move right">▶</button>
         </div>

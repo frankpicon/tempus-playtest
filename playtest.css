@@ -61,6 +61,14 @@ progress { width: min(66vw, 250px); accent-color: #e6b879; }
   gap: 8px;
 }
 
+.touch-row { align-items: flex-end; }
+.touch-directions {
+  display: grid;
+  grid-template-columns: repeat(2, 48px);
+  gap: 8px;
+}
+.touch-up { grid-column: 1 / -1; justify-self: center; }
+
 #touch-controls { margin-top: 10px; }
 .touch-toolbar {
   display: flex;
@@ -103,9 +111,10 @@ button[data-key="Space"] {
   body { place-items: start center; }
   .playtest { width: min(960px, 100%); }
   .game {
-    width: min(100%, calc((100vh - 146px) * 1.6));
-    width: min(100%, calc((100dvh - 146px) * 1.6));
+    width: min(100%, calc((100vh - var(--controls-height, 146px)) * 1.6));
+    width: min(100%, calc((100dvh - var(--controls-height, 146px)) * 1.6));
     margin-inline: auto;
   }
+  .playtest:has(#touch-controls:not([hidden])) { --controls-height: 202px; }
   .touch-tip { display: none; }
 }
