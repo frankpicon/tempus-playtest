@@ -72,11 +72,10 @@ function enableMediaAudio() {
     mediaImpact = new Audio(audioAsset(impactFile));
     mediaImpact.muted = true;
     // Unlock the effect with the same user gesture as the soundtrack.
-    void mediaImpact.play().then(() => {
-      mediaImpact.pause();
-      mediaImpact.currentTime = 0;
+    mediaImpact.addEventListener("ended", () => {
       mediaImpact.muted = false;
-    }).catch(() => { mediaImpact.muted = false; });
+    }, { once: true });
+    void mediaImpact.play().catch(() => { mediaImpact.muted = false; });
   }
   if (mediaMusic.paused) void mediaMusic.play().catch(() => {});
 }
@@ -97,8 +96,7 @@ musicButton.addEventListener("click", () => {
 
 canvas.addEventListener("tempus-cane-impact", () => {
   if (mediaImpact) {
-    mediaImpact.currentTime = 0;
-    void mediaImpact.play().catch(() => {});
+    if (mediaImpact.paused) void mediaImpact.play().catch(() => {});
     return;
   }
   if (!caneImpact || audioContext.state !== "running") return;
