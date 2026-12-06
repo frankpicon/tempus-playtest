@@ -3,6 +3,7 @@ const loading = document.querySelector("#loading");
 const progressBar = document.querySelector("#progress");
 const loadStatus = document.querySelector("#load-status");
 const touchControls = document.querySelector("#touch-controls");
+const touchToolbar = document.querySelector("#touch-toolbar");
 const keyboardControls = document.querySelector("#keyboard-controls");
 const coarsePointer = matchMedia("(any-pointer: coarse)");
 const controls = {
@@ -10,6 +11,7 @@ const controls = {
   KeyD: { key: "d", keyCode: 68, held: true },
   KeyE: { key: "e", keyCode: 69 },
   Space: { key: " ", keyCode: 32 },
+  Enter: { key: "Enter", keyCode: 13 },
   KeyR: { key: "r", keyCode: 82 },
   Tab: { key: "Tab", keyCode: 9 },
 };
@@ -62,7 +64,7 @@ function clearInputs() {
   pointers.clear();
 }
 
-for (const button of touchControls.querySelectorAll("button[data-key]")) {
+for (const button of document.querySelectorAll("#touch-controls button[data-key], #touch-toolbar button[data-key]")) {
   const code = button.dataset.key;
   button.addEventListener("pointerdown", event => {
     if (event.button !== 0) return;
@@ -83,6 +85,7 @@ for (const button of touchControls.querySelectorAll("button[data-key]")) {
 
 function updateControls() {
   touchControls.hidden = !ready || !coarsePointer.matches;
+  touchToolbar.hidden = touchControls.hidden;
   keyboardControls.hidden = !ready || coarsePointer.matches;
   if (touchControls.hidden) clearInputs();
 }
@@ -108,7 +111,7 @@ function showError(error) {
   loadStatus.textContent = "The game couldn’t load. Refresh the page or try another desktop or mobile browser.";
 }
 
-const buildAsset = file => `Build/${file}?v=lab-art-2`;
+const buildAsset = file => `Build/${file}?v=lab-door-2`;
 const config = {
   dataUrl: buildAsset("Web.data"),
   frameworkUrl: buildAsset("Web.framework.js"),
@@ -116,7 +119,7 @@ const config = {
   streamingAssetsUrl: "StreamingAssets",
   companyName: "TEMPUS",
   productName: "TEMPUS",
-  productVersion: "1.1",
+  productVersion: "1.3",
   devicePixelRatio: coarsePointer.matches ? Math.min(window.devicePixelRatio, 1.5) : window.devicePixelRatio,
 };
 

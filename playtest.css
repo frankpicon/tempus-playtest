@@ -61,7 +61,15 @@ progress { width: min(66vw, 250px); accent-color: #e6b879; }
   gap: 8px;
 }
 
-#touch-controls { margin-top: 8px; }
+#touch-controls { margin-top: 10px; }
+.touch-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.touch-actions { gap: clamp(28px, 7vw, 58px); }
 
 button {
   min-height: 48px;
@@ -82,8 +90,12 @@ button[data-held] { background: #e6b879; color: #221815; }
 button:focus-visible { outline: 2px solid #85ebe8; outline-offset: 2px; }
 button[data-key="KeyE"] { color: #85ebe8; }
 button[data-key="KeyE"][data-held] { color: #221815; }
+button[data-key="Space"] {
+  min-width: 76px;
+  min-height: 56px;
+  border-color: #e6b879;
+}
 
-.utilities { justify-content: center; }
 .touch-tip, #keyboard-controls { text-align: center; font-size: .82rem; }
 #keyboard-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
 
@@ -91,11 +103,9 @@ button[data-key="KeyE"][data-held] { color: #221815; }
   body { place-items: start center; }
   .playtest { width: min(960px, 100%); }
   .game {
-    width: min(100%, calc((100vh - 115px) * 1.6));
-    width: min(100%, calc((100dvh - 115px) * 1.6));
+    width: min(100%, calc((100vh - 146px) * 1.6));
+    width: min(100%, calc((100dvh - 146px) * 1.6));
     margin-inline: auto;
   }
   .touch-tip { display: none; }
-  #touch-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-  .touch-row:first-child { flex: 1 1 256px; }
 }

@@ -7,10 +7,15 @@
   <meta name="robots" content="noindex, nofollow">
   <title>TEMPUS · Clock Lift Prototype</title>
   <link rel="stylesheet" href="playtest.css">
-  <script src="playtest.js?v=lab-art-2" defer></script>
+  <script src="playtest.js?v=lab-door-2" defer></script>
 </head>
 <body>
   <main class="playtest" aria-label="TEMPUS Clock Lift Prototype">
+    <div id="touch-toolbar" class="touch-toolbar" role="group" aria-label="Door and menu controls" hidden>
+      <button type="button" data-key="Enter">Door ↑</button>
+      <button type="button" data-key="KeyR">Restart</button>
+      <button type="button" data-key="Tab">Art</button>
+    </div>
     <div class="game">
       <canvas id="unity-canvas" width="960" height="600" tabindex="-1" aria-label="TEMPUS game"></canvas>
       <div id="loading" class="loading">
@@ -25,19 +30,15 @@
           <button type="button" data-key="KeyA" aria-label="Move left">◀</button>
           <button type="button" data-key="KeyD" aria-label="Move right">▶</button>
         </div>
-        <div class="button-group" role="group" aria-label="Actions">
+        <div class="button-group touch-actions" role="group" aria-label="Actions">
           <button type="button" data-key="KeyE">Freeze</button>
           <button type="button" data-key="Space">Jump</button>
         </div>
       </div>
       <p class="touch-tip">Rotate for a wider view.</p>
-      <div class="touch-row utilities">
-        <button type="button" data-key="KeyR">Restart</button>
-        <button type="button" data-key="Tab">Art</button>
-      </div>
     </section>
     <div id="keyboard-controls" hidden>
-      <p>A/D or arrows to move · Space to jump · E to freeze · R to restart · Tab for art</p>
+      <p>A/D or ←/→ to move · Space to jump · E to freeze · ↑ at the exit · R to restart · Tab for art</p>
       <button id="fullscreen" type="button">Fullscreen</button>
     </div>
   </main>
