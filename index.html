@@ -6,15 +6,11 @@
   <meta name="description" content="Play the TEMPUS Clock Lift Prototype in your browser.">
   <meta name="robots" content="noindex, nofollow">
   <title>TEMPUS · Clock Lift Prototype</title>
-  <link rel="stylesheet" href="playtest.css?v=lab-lives-1">
-  <script src="playtest.js?v=lab-falls-1" defer></script>
+  <link rel="stylesheet" href="playtest.css?v=lab-slash-1">
+  <script src="playtest.js?v=lab-slash-1" defer></script>
 </head>
 <body>
   <main class="playtest" aria-label="TEMPUS Clock Lift Prototype">
-    <div id="touch-toolbar" class="touch-toolbar" role="group" aria-label="Menu controls" hidden>
-      <button type="button" data-key="KeyR">Restart</button>
-      <button type="button" data-key="Tab">Art</button>
-    </div>
     <div class="game">
       <canvas id="unity-canvas" width="960" height="600" tabindex="-1" aria-label="TEMPUS game"></canvas>
       <div id="loading" class="loading">
@@ -37,11 +33,14 @@
             <button type="button" data-key="KeyF">Hit</button>
           </div>
         </div>
+        <div class="touch-toolbar" role="group" aria-label="Menu controls">
+          <button type="button" data-key="KeyR">Restart</button>
+          <button type="button" data-key="Tab">Art</button>
+        </div>
       </div>
-      <p class="touch-tip">Rotate for a wider view.</p>
     </section>
     <div id="keyboard-controls" hidden>
-      <p>A/D or ←/→ to move · Space to jump · <span id="keyboard-freeze">E to freeze</span> · F to hit · ↑ at the exit · R to restart · Tab for art</p>
+      <p>A/D or ←/→ to move · Space to jump · <span id="keyboard-freeze">E to freeze</span> · F to slash · G to twirl · ↑ at the unlocked exit · R to restart · Tab for art</p>
       <button id="fullscreen" type="button">Fullscreen</button>
     </div>
   </main>
