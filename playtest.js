@@ -1,0 +1,136 @@
+const canvas = document.querySelector("#unity-canvas");
+const loading = document.querySelector("#loading");
+const progressBar = document.querySelector("#progress");
+const loadStatus = document.querySelector("#load-status");
+const touchControls = document.querySelector("#touch-controls");
+const keyboardControls = document.querySelector("#keyboard-controls");
+const coarsePointer = matchMedia("(any-pointer: coarse)");
+const controls = {
+  KeyA: { key: "a", keyCode: 65, held: true },
+  KeyD: { key: "d", keyCode: 68, held: true },
+  KeyE: { key: "e", keyCode: 69 },
+  Space: { key: " ", keyCode: 32 },
+  KeyR: { key: "r", keyCode: 82 },
+  Tab: { key: "Tab", keyCode: 9 },
+};
+const pointers = new Map();
+const pressedKeys = new Set();
+const tapTimers = new Map();
+let ready = false;
+
+function sendKey(type, code) {
+  const { key, keyCode } = controls[code];
+  canvas.dispatchEvent(new KeyboardEvent(type, {
+    code, key, keyCode, which: keyCode, bubbles: true, cancelable: true,
+  }));
+}
+
+function pressKey(code) {
+  if (pressedKeys.has(code)) return;
+  pressedKeys.add(code);
+  sendKey("keydown", code);
+}
+
+function releaseKey(code) {
+  if (!pressedKeys.delete(code)) return;
+  sendKey("keyup", code);
+}
+
+function tapKey(code) {
+  if (pressedKeys.has(code)) return;
+  pressKey(code);
+  tapTimers.set(code, setTimeout(() => {
+    tapTimers.delete(code);
+    releaseKey(code);
+  }, 85));
+}
+
+function releasePointer(event) {
+  const button = pointers.get(event.pointerId);
+  if (!button) return;
+  pointers.delete(event.pointerId);
+  if ([...pointers.values()].includes(button)) return;
+  button.removeAttribute("data-held");
+  if (controls[button.dataset.key].held) releaseKey(button.dataset.key);
+}
+
+function clearInputs() {
+  for (const timer of tapTimers.values()) clearTimeout(timer);
+  tapTimers.clear();
+  for (const code of pressedKeys) releaseKey(code);
+  for (const button of pointers.values()) button.removeAttribute("data-held");
+  pointers.clear();
+}
+
+for (const button of touchControls.querySelectorAll("button[data-key]")) {
+  const code = button.dataset.key;
+  button.addEventListener("pointerdown", event => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    button.setPointerCapture(event.pointerId);
+    pointers.set(event.pointerId, button);
+    button.setAttribute("data-held", "");
+    canvas.focus({ preventScroll: true });
+    if (controls[code].held) pressKey(code);
+    else tapKey(code);
+  });
+  for (const type of ["pointerup", "pointercancel", "lostpointercapture"])
+    button.addEventListener(type, releasePointer);
+  button.addEventListener("click", event => {
+    if (event.detail === 0) tapKey(code);
+  });
+}
+
+function updateControls() {
+  touchControls.hidden = !ready || !coarsePointer.matches;
+  keyboardControls.hidden = !ready || coarsePointer.matches;
+  if (touchControls.hidden) clearInputs();
+}
+
+function fitViewport() {
+  document.documentElement.style.setProperty("--playtest-viewport-width", `${window.innerWidth}px`);
+}
+
+window.addEventListener("resize", fitViewport);
+window.visualViewport?.addEventListener("resize", fitViewport);
+fitViewport();
+coarsePointer.addEventListener("change", updateControls);
+window.addEventListener("blur", clearInputs);
+window.addEventListener("pagehide", clearInputs);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) clearInputs();
+});
+window.addEventListener("orientationchange", clearInputs);
+
+function showError(error) {
+  console.error("The playtest could not start.", error);
+  progressBar.hidden = true;
+  loadStatus.textContent = "The game couldn’t load. Refresh the page or try another desktop or mobile browser.";
+}
+
+const config = {
+  dataUrl: "Build/Web.data",
+  frameworkUrl: "Build/Web.framework.js",
+  codeUrl: "Build/Web.wasm",
+  streamingAssetsUrl: "StreamingAssets",
+  companyName: "TEMPUS",
+  productName: "TEMPUS",
+  productVersion: "1.0",
+  devicePixelRatio: coarsePointer.matches ? Math.min(window.devicePixelRatio, 1.5) : window.devicePixelRatio,
+};
+
+const loader = document.createElement("script");
+loader.src = "Build/Web.loader.js";
+loader.onerror = showError;
+loader.onload = () => {
+  createUnityInstance(canvas, config, progress => {
+    progressBar.value = progress;
+  }).then(instance => {
+    document.querySelector("#fullscreen").onclick = () => instance.SetFullscreen(1);
+    ready = true;
+    loading.hidden = true;
+    updateControls();
+    canvas.focus({ preventScroll: true });
+  }).catch(showError);
+};
+document.body.appendChild(loader);
