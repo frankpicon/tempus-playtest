@@ -6,13 +6,14 @@
   <meta name="description" content="Play the TEMPUS Clock Lift Prototype in your browser.">
   <meta name="robots" content="noindex, nofollow">
   <title>TEMPUS · Clock Lift Prototype</title>
-  <link rel="stylesheet" href="playtest.css?v=lab-timed-freeze-1">
-  <script src="playtest.js?v=lab-timed-freeze-1" defer></script>
+  <link rel="stylesheet" href="playtest.css?v=lab-audio-1">
+  <script src="playtest.js?v=lab-audio-1" defer></script>
 </head>
 <body>
   <main class="playtest" aria-label="TEMPUS Clock Lift Prototype">
     <div class="game">
       <canvas id="unity-canvas" width="960" height="600" tabindex="-1" aria-label="TEMPUS game"></canvas>
+      <button id="music" type="button" aria-pressed="true" hidden>Music</button>
       <div id="loading" class="loading">
         <h1>TEMPUS</h1>
         <progress id="progress" max="1" aria-label="Game loading"></progress>

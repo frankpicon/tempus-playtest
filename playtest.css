@@ -104,6 +104,16 @@ button {
 
 button[data-held] { background: #e6b879; color: #221815; }
 button:focus-visible { outline: 2px solid #85ebe8; outline-offset: 2px; }
+#music {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  min-height: 36px;
+  background: #201c22ed;
+  font-size: .75rem;
+}
+#music[aria-pressed="true"] { border-color: #e6b879; }
+#music[aria-pressed="false"] { color: #b5a88f; }
 #freeze { color: #85ebe8; min-width: 86px; }
 #freeze[data-frozen] { border-color: #85ebe8; background: #253a42; }
 #freeze[data-held] { color: #221815; background: #e6b879; }

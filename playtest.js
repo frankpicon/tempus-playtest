@@ -6,6 +6,7 @@ const touchControls = document.querySelector("#touch-controls");
 const keyboardControls = document.querySelector("#keyboard-controls");
 const freezeButton = document.querySelector("#freeze");
 const keyboardFreeze = document.querySelector("#keyboard-freeze");
+const musicButton = document.querySelector("#music");
 const coarsePointer = matchMedia("(any-pointer: coarse)");
 const controls = {
   KeyA: { key: "a", keyCode: 65, held: true },
@@ -21,6 +22,57 @@ const pointers = new Map();
 const pressedKeys = new Set();
 const tapTimers = new Map();
 let ready = false;
+let audioContext;
+let musicGain;
+let caneImpact;
+
+async function loadAudio(file) {
+  const response = await fetch(`Audio/${file}?v=lab-audio-1`);
+  if (!response.ok) throw new Error(`Could not load ${file}: ${response.status}`);
+  return audioContext.decodeAudioData(await response.arrayBuffer());
+}
+
+function enableAudio(event) {
+  if (!event.isTrusted || !ready) return;
+  if (!audioContext) {
+    audioContext = new AudioContext();
+    musicGain = audioContext.createGain();
+    musicGain.connect(audioContext.destination);
+    updateMusicVolume();
+    loadAudio("Music/The-Clock-Lift.wav").then(buffer => {
+      const track = audioContext.createBufferSource();
+      track.buffer = buffer;
+      track.loop = true;
+      track.connect(musicGain);
+      track.start();
+    }).catch(error => console.warn("Music unavailable.", error));
+    loadAudio("Effects/Cane-Impact.wav").then(buffer => { caneImpact = buffer; })
+      .catch(error => console.warn("Cane impact audio unavailable.", error));
+  }
+  if (audioContext.state !== "running") void audioContext.resume().catch(() => {});
+}
+
+function updateMusicVolume() {
+  if (!musicGain) return;
+  const enabled = musicButton.getAttribute("aria-pressed") === "true";
+  musicGain.gain.setTargetAtTime(enabled ? 0.82 : 0, audioContext.currentTime, 0.04);
+}
+
+document.addEventListener("pointerup", enableAudio, true);
+document.addEventListener("keydown", enableAudio, true);
+musicButton.addEventListener("click", () => {
+  musicButton.setAttribute("aria-pressed", musicButton.getAttribute("aria-pressed") !== "true");
+  updateMusicVolume();
+  canvas.focus({ preventScroll: true });
+});
+
+canvas.addEventListener("tempus-cane-impact", () => {
+  if (!caneImpact || audioContext.state !== "running") return;
+  const impact = audioContext.createBufferSource();
+  impact.buffer = caneImpact;
+  impact.connect(audioContext.destination);
+  impact.start();
+});
 
 canvas.addEventListener("tempus-freeze", event => {
   freezeButton.textContent = event.detail ? "Unfreeze" : "Freeze";
@@ -118,7 +170,7 @@ function showError(error) {
   loadStatus.textContent = "The game couldn’t load. Refresh the page or try another desktop or mobile browser.";
 }
 
-const buildAsset = file => `Build/${file}?v=lab-timed-freeze-1`;
+const buildAsset = file => `Build/${file}?v=lab-audio-1`;
 const config = {
   dataUrl: buildAsset("Web.data"),
   frameworkUrl: buildAsset("Web.framework.js"),
@@ -140,6 +192,7 @@ loader.onload = () => {
     document.querySelector("#fullscreen").onclick = () => instance.SetFullscreen(1);
     ready = true;
     loading.hidden = true;
+    musicButton.hidden = false;
     updateControls();
     canvas.focus({ preventScroll: true });
   }).catch(showError);
