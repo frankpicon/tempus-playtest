@@ -108,19 +108,20 @@ function showError(error) {
   loadStatus.textContent = "The game couldn’t load. Refresh the page or try another desktop or mobile browser.";
 }
 
+const buildAsset = file => `Build/${file}?v=lab-art-2`;
 const config = {
-  dataUrl: "Build/Web.data",
-  frameworkUrl: "Build/Web.framework.js",
-  codeUrl: "Build/Web.wasm",
+  dataUrl: buildAsset("Web.data"),
+  frameworkUrl: buildAsset("Web.framework.js"),
+  codeUrl: buildAsset("Web.wasm"),
   streamingAssetsUrl: "StreamingAssets",
   companyName: "TEMPUS",
   productName: "TEMPUS",
-  productVersion: "1.0",
+  productVersion: "1.1",
   devicePixelRatio: coarsePointer.matches ? Math.min(window.devicePixelRatio, 1.5) : window.devicePixelRatio,
 };
 
 const loader = document.createElement("script");
-loader.src = "Build/Web.loader.js";
+loader.src = buildAsset("Web.loader.js");
 loader.onerror = showError;
 loader.onload = () => {
   createUnityInstance(canvas, config, progress => {
