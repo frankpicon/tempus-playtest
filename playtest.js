@@ -202,7 +202,7 @@ function showError(error) {
   loadStatus.textContent = "The game couldn’t load. Refresh the page or try another desktop or mobile browser.";
 }
 
-const buildAsset = file => `Build/${file}?v=lab-audio-1`;
+const buildAsset = file => `Build/${file}?v=lab-lift-jump-1`;
 const config = {
   dataUrl: buildAsset("Web.data"),
   frameworkUrl: buildAsset("Web.framework.js"),
